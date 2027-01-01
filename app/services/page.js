@@ -3,7 +3,7 @@ import ServicePackages from '../service-packages';
 
 export const metadata = {
   title: 'Industrial Sourcing Services & Pricing | Hachim Souaiki',
-  description: 'Compare four China industrial sourcing packages covering consultation, supplier discovery, samples and production follow-up.',
+  description: 'Compare four China industrial sourcing packages covering quote checks, supplier discovery, samples and production follow-up.',
   alternates: { canonical: '/services/' },
 };
 

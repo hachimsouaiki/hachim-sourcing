@@ -6,7 +6,7 @@ const projectDefaults = {
   drawing: ['', 'I need a supplier for a part made to my drawing. '],
   alternative: ['', 'I need to compare alternatives to my current supplier. '],
   spare: ['Industrial spare parts', 'I need to source a replacement spare part. '],
-  equipment: ['Industrial machinery', 'I need to compare CNC machines or production equipment. '],
+  equipment: ['Other', 'I need to compare CNC machines or production equipment. '],
   quotes: ['', 'I would like help evaluating quotations I already have. '],
   production: ['', 'I need coordination for an order already in progress. '],
 };
@@ -38,8 +38,8 @@ export default function EnquiryForm(){
     <label>Business email *<input id="f-email" type="email" required maxLength={200} placeholder="you@company.com" autoComplete="email" inputMode="email" name="email"/></label>
     <label>Company *<input id="f-company" required maxLength={150} placeholder="Company name" autoComplete="organization" name="company"/></label>
     <label>Destination country *<input id="f-country" required maxLength={100} placeholder="e.g. Germany" autoComplete="country-name" name="country"/></label>
-    <label className="full">What type of project do you have? *<select ref={categoryField} defaultValue="" name="category" id="f-category" required><option value="" disabled>Select the type of project</option><option value="CNC-machined components">CNC-machined components</option><option value="Sheet-metal fabrication">Sheet-metal fabrication</option><option value="Industrial spare parts">Industrial spare parts</option><option value="Industrial machinery">Industrial machinery</option><option value="Production equipment / automation">Production equipment / automation</option><option value="Other">Other</option></select></label>
-    <label className="full">Project description *<textarea ref={descriptionField} name="description" id="f-description" required maxLength={2500} rows={4} placeholder="Describe the part or machine, its application, available specifications and the sourcing support you need. No confidential drawings at this stage." /></label>
+    <label className="full">What type of project do you have? *<select ref={categoryField} defaultValue="" name="category" id="f-category" required><option value="" disabled>Select the type of project</option><option value="CNC-machined components">CNC-machined components</option><option value="Sheet-metal fabrication">Sheet-metal fabrication</option><option value="Industrial spare parts">Industrial spare parts</option><option value="Other">Other</option></select></label>
+    <label className="full">Project description *<textarea ref={descriptionField} name="description" id="f-description" required maxLength={2500} rows={4} placeholder="Describe the part, its application, available specifications and the sourcing support you need. No confidential drawings at this stage." /></label>
     </div>
     <details className="optional-fields"><summary>Add budget &amp; phone <span>Optional +</span></summary>
     <div className="form-grid">

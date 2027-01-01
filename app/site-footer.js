@@ -1,17 +1,17 @@
 import Icon from "./line-icon";
+import { packages } from './packages';
+
 export default function SiteFooter() {
   return (
     <footer className="footer" data-area="footer">
       <div className="container footer-grid">
         <div className="footer-brand">
           <a className="brand " href="#main"><svg className="logo-mark " viewBox="0 0 108.14 100" aria-hidden="true" focusable="false"><path d="M69.2 0L62.8 13.23H28.31A15.08 15.08 0 0 0 28.31 43.38H79.84A28.31 28.31 0 0 1 79.84 100H38.94L45.34 86.77H79.84A15.08 15.08 0 0 0 79.84 56.62H28.31A28.31 28.31 0 0 1 28.31 0Z" fill="var(--logo-red, #ad302a)"></path><path d="M89.42 0L103.99 0L66.92 76.69L52.35 76.69ZM18.73 100L4.15 100L41.22 23.31L55.79 23.31Z" fill="var(--logo-yellow, #ffda58)"></path></svg><span className="brand-name"><span>Hachim</span><span>Souaiki</span></span></a>
-          <p>China-based industrial sourcing for European companies: custom parts, industrial machinery and supplier coordination.</p>
+          <p>China-based industrial sourcing for European companies: custom parts, quote checks and supplier coordination.</p>
         </div>
         <nav aria-label="Services">
           <p className="footer-title">Services</p>
-          <a href="/services/#parts">Custom parts sourcing</a>
-          <a href="/services/#machinery">Machinery sourcing</a>
-          <a href="/services/#coordination">Assessment &amp; coordination</a>
+          {packages.map(({ id, title }) => <a href={`/services/#${id}`} key={id}>{title}</a>)}
           <a href="/evaluation/">Technical evaluation</a>
         </nav>
         <nav aria-label="Resources">

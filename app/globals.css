@@ -636,3 +636,36 @@ body{font-size:16px}
 
 .about-story section[aria-labelledby="about-approach"] h3 { margin-block: 24px 8px; }
 .about-story section[aria-labelledby="about-approach"] p + p { margin-top: 16px; }
+
+.buyer-only { display: inline-flex; align-items: center; gap: 10px; width: fit-content; margin-top: 24px; padding: 10px 16px; border-radius: 12px; background: var(--red-soft); color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.4; }
+.buyer-only .icon { flex: none; color: var(--red); }
+.tag-new { display: inline-block; margin-left: 8px; background: var(--red-soft); color: var(--red-dark); letter-spacing: 0; vertical-align: middle; }
+.package-table { margin-bottom: 28px; background: #fff; }
+.package-table :is(th, td) { padding: 16px 20px; }
+.package-table a { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.package-table-price { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.package-card { scroll-margin-top: 110px; }
+.who-list li { font-size: 18px; }
+.who-list li:first-child { padding-top: 0; }
+.role .rows + .panel-title { margin-top: 28px; }
+.levels .step-num { font-size: 30px; }
+.machinery-faq { margin-top: 40px; }
+@media (min-width: 701px) { .grid-3.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 961px) {
+  .grid-3.grid-4, .steps.levels { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .need-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .need-grid > * { grid-column: span 2; }
+  .need-grid > :nth-child(n + 4) { grid-column: span 3; }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .steps.levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .need-grid > :last-child { grid-column: 1 / -1; }
+}
+.package-table { margin-top: 32px; }
+.package-card > .text-link { border-bottom: 0; }
+.machinery-page h1 { font-size: clamp(36px, 5vw, 62px); }
+@media (max-width: 700px) {
+  .package-table table { min-width: 0; }
+  .package-table :is(th, td) { padding: 14px 16px; }
+  .package-table :is(th, td):nth-child(2) { display: none; }
+}
