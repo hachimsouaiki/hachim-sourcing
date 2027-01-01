@@ -124,6 +124,12 @@ export default function Page() {
             </thead>
             <tbody>
               <tr>
+                <th scope="row">Check level reached</th>
+                <td>Level 0 · documents only</td>
+                <td>Level 0 · documents only</td>
+                <td>Level 0 · documents only</td>
+              </tr>
+              <tr>
                 <th scope="row">Quote basis</th>
                 <td>FOB Shanghai</td>
                 <td>EXW factory</td>
@@ -257,10 +263,10 @@ export default function Page() {
       </section>
       <aside className="sr-limits">
         <strong>Limits of this report</strong>
-        <p>This illustrative report is based on information supplied by suppliers. It does not verify supplier facilities, guarantee quality or replace independent inspection, testing or certification.</p>
+        <p>This illustrative report is based on information supplied by suppliers, so all three are labelled Level 0 (documents only). It does not verify supplier facilities, guarantee quality or replace independent inspection, testing or certification.</p>
       </aside>
       <div className="sr-cta">
-        <h2>Have a parts or machinery sourcing project?</h2>
+        <h2>Have a parts sourcing project?</h2>
         <p>Share your requirements and receive a proposal outlining the project scope, deliverables, timeline, and fee.</p>
         <a className="btn btn-primary" href="/contact/">Discuss Your Project <Icon name="arrow-right"/></a>
       </div>

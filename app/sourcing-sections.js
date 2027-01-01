@@ -1,5 +1,7 @@
 import Icon from "./line-icon";
 import EnquiryForm from './enquiry-form';
+import BuyerOnly from './buyer-only';
+import { packages } from './packages';
 
 export function Hero() {
   return (
@@ -8,7 +10,8 @@ export function Hero() {
       <div className="container hero-inner">
         <p className="badge"><span className="badge-dot" aria-hidden="true"></span>China-Based Industrial Sourcing Partner for European Companies</p>
         <h1 id="hero-title"><span>Industrial Sourcing from China.</span> <span className="accent">Backed by Engineering Understanding.</span></h1>
-        <p className="hero-lead">Helping European manufacturers source custom mechanical components and industrial machinery from qualified Chinese suppliers.</p>
+        <p className="hero-lead">Helping European manufacturers source custom mechanical components from Chinese suppliers, with every supplier labelled by how far it has been checked.</p>
+        <BuyerOnly/>
         <div className="actions center"><a className="btn btn-primary" href="/contact/">Discuss Your Project <Icon name="arrow-right"/></a><a className="btn btn-ghost" href="/how-it-works/">Explore How It Works <Icon name="arrow-down"/></a></div>
         <ul className="hero-proof">
           <li><Icon name="check"/>Technical requirements</li>
@@ -31,19 +34,83 @@ export function SourcingBand() {
           <li><Icon name="settings"/>Custom mechanical components</li>
           <li><Icon name="settings"/>Surface treatment</li>
           <li><Icon name="settings"/>Industrial spare parts</li>
-          <li><Icon name="monitor"/>CNC machines</li>
-          <li><Icon name="monitor"/>Production equipment</li>
-          <li><Icon name="monitor"/>Automation equipment</li>
           <li aria-hidden="true"><Icon name="settings"/>CNC milling</li>
           <li aria-hidden="true"><Icon name="settings"/>CNC turning</li>
           <li aria-hidden="true"><Icon name="settings"/>Sheet-metal fabrication</li>
           <li aria-hidden="true"><Icon name="settings"/>Custom mechanical components</li>
           <li aria-hidden="true"><Icon name="settings"/>Surface treatment</li>
           <li aria-hidden="true"><Icon name="settings"/>Industrial spare parts</li>
-          <li aria-hidden="true"><Icon name="monitor"/>CNC machines</li>
-          <li aria-hidden="true"><Icon name="monitor"/>Production equipment</li>
-          <li aria-hidden="true"><Icon name="monitor"/>Automation equipment</li>
         </ul>
+      </div>
+    </section>
+  );
+}
+
+export function WhoFor() {
+  return (
+    <section id="who" className="section" aria-labelledby="who-title">
+      <div className="container split">
+        <div className="intro"><h2 id="who-title">Who this is for</h2></div>
+        <ul className="rows who-list">
+          <li><Icon name="check"/>Machine builders and manufacturers buying custom mechanical parts</li>
+          <li><Icon name="check"/>Buyers who want a second source or an alternative to a current supplier</li>
+          <li><Icon name="check"/>Teams that already have quotes and want a technical check</li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const packageIcons = { 'quote-check': 'file-text', discovery: 'search', coordination: 'settings', production: 'factory' };
+
+export function WhatYouGet() {
+  return (
+    <section id="services" className="section" aria-labelledby="get-title">
+      <div className="container">
+        <div className="intro">
+          <h2 id="get-title">What you get</h2>
+          <p className="lead">Four packages, each with a defined scope and a fee agreed before work starts.</p>
+        </div>
+        <div className="grid-3 grid-4">
+          {packages.map(({ id, title, summary, isNew }) => (
+            <a className="card need" href={`/services/#${id}`} key={id}>
+              <span className="chip-icon"><Icon name={packageIcons[id]}/></span>
+              <h3>{title}{isNew && <span className="tag tag-new">New</span>}</h3>
+              <p>{summary}</p>
+              <span className="card-link">See package <Icon name="arrow-right"/></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const supplierLevels = [
+  ['Documents only', 'Supplier claims, not yet checked.'],
+  ['Video and licence', 'Video walkthrough plus business-licence check.'],
+  ['Factory audit', 'Third-party factory audit.'],
+  ['Measured sample', 'Sample measured, with an inspection report.'],
+];
+
+export function SupplierLevels() {
+  return (
+    <section id="supplier-levels" className="section" aria-labelledby="levels-title">
+      <div className="container">
+        <div className="intro">
+          <h2 id="levels-title">How suppliers are checked</h2>
+          <p className="lead">Every supplier in a report is labelled with the level it has reached, so you can see what is proven and what is only claimed.</p>
+        </div>
+        <ol className="steps levels" start={0}>
+          {supplierLevels.map(([title, detail], level) => (
+            <li className="card step" key={title}>
+              <span className="step-num">Level {level}</span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="note">Audits and inspections are carried out by independent providers. Their fees are paid separately.</p>
       </div>
     </section>
   );
@@ -56,7 +123,7 @@ export function ProjectNeeds() {
         <div className="intro">
           <p className="eyebrow">Where are you starting from?</p>
           <h2 id="needs-title">What do you need to source?</h2>
-          <p className="lead">Pick the situation closest to yours. The enquiry form opens with the right questions.</p>
+          <p className="lead">Pick the situation closest to yours. Each one leads to the right next step.</p>
         </div>
         <div className="grid-3 need-grid"><a className="card need" href="/contact/?project=drawing">
             <span className="chip-icon"><Icon name="file-text"/></span>
@@ -73,16 +140,11 @@ export function ProjectNeeds() {
             <h3>A replacement spare part</h3>
             <p>A component is discontinued or hard to source locally. Start from the reference or a sample.</p>
             <span className="card-link">Start here <Icon name="arrow-right"/></span>
-          </a><a className="card need" href="/contact/?project=equipment">
-            <span className="chip-icon"><Icon name="monitor"/></span>
-            <h3>A CNC machine or production equipment</h3>
-            <p>Compare specifications, documentation, warranty and after-sales terms between manufacturers.</p>
-            <span className="card-link">Start here <Icon name="arrow-right"/></span>
-          </a><a className="card need" href="/contact/?project=quotes">
-            <span className="chip-icon"><Icon name="factory"/></span>
-            <h3>Quotations you already have</h3>
-            <p>Check what each supplier really offers and which questions are still open.</p>
-            <span className="card-link">Start here <Icon name="arrow-right"/></span>
+          </a><a className="card need" href="/services/#quote-check">
+            <span className="chip-icon"><Icon name="search"/></span>
+            <h3>Quotes you already have: get a technical check</h3>
+            <p>Find out what each supplier really offers and which questions are still open.</p>
+            <span className="card-link">See Quote Check <Icon name="arrow-right"/></span>
           </a><a className="card need" href="/contact/?project=production">
             <span className="chip-icon"><Icon name="circle-dollar-sign"/></span>
             <h3>An order already in progress</h3>
@@ -100,10 +162,10 @@ export function ServiceOverview() {
       <div className="container">
         <div className="intro">
           <p className="eyebrow">Services</p>
-          <h2 id="services-title">Parts, machinery and supplier coordination.</h2>
-          <p className="lead">Three services with defined deliverables, a fee agreed in advance and clear responsibilities.</p>
+          <h2 id="services-title">Parts sourcing and supplier coordination.</h2>
+          <p className="lead">What the work covers in practice. Every project runs through one of the four packages, with the fee agreed in advance.</p>
         </div>
-        <div className="grid-3 service-grid">
+        <div className="grid-3 grid-2 service-grid">
           <article id="parts" className="card service" data-reveal="true">
             <div className="service-media">
               <img src="/images/cnc.webp" alt="CNC milling of a metal component" width="1200" height="800" loading="lazy" decoding="async"/>
@@ -127,44 +189,15 @@ export function ServiceOverview() {
                   <li>Identification of missing technical information</li>
                 </ul>
               </div>
-              <p className="fineprint">Fixed project fee · Scope agreed upfront</p>
               <a className="btn btn-outline" href="/contact/?project=drawing">Discuss this service <Icon name="arrow-right"/></a>
             </div>
           </article>
-          <article id="machinery" className="card service" data-reveal="true">
-            <div className="service-media">
-              <img src="/images/spindle.webp" alt="Close-up of a CNC machine spindle" width="1200" height="800" loading="lazy" decoding="async"/>
-            </div>
-            <div className="service-body">
-              <div className="service-head"><span className="chip-icon"><Icon name="monitor"/></span><span className="service-num">02</span></div>
-              <h3>Industrial Machinery Sourcing</h3>
-              <p className="service-intro">For companies planning to buy CNC machines, production or automation equipment from Chinese manufacturers.</p>
-              <ul className="ticks">
-                <li><Icon name="check"/>CNC machines</li>
-                <li><Icon name="check"/>Production equipment and industrial machinery</li>
-                <li><Icon name="check"/>Automation equipment</li>
-                <li><Icon name="check"/>Selected manufacturing equipment</li>
-              </ul>
-              <div className="deliverables">
-                <p className="micro">Deliverables</p>
-                <ul>
-                  <li>Machine specification comparison</li>
-                  <li>Manufacturer and supplier research</li>
-                  <li>Technical documentation review</li>
-                  <li>Warranty and after-sales comparison</li>
-                  <li>Coordination of machine verification and acceptance testing where agreed</li>
-                </ul>
-              </div>
-              <p className="fineprint">Fixed fee · Based on the machine and scope</p>
-              <a className="btn btn-outline" href="/contact/?project=equipment">Discuss this service <Icon name="arrow-right"/></a>
-            </div>
-          </article>
-          <article id="coordination" className="card service" data-reveal="true">
+          <article id="assessment" className="card service" data-reveal="true">
             <div className="service-media">
               <img src="/images/drawing.webp" alt="Technical drawing under review" width="1200" height="800" loading="lazy" decoding="async"/>
             </div>
             <div className="service-body">
-              <div className="service-head"><span className="chip-icon"><Icon name="search"/></span><span className="service-num">03</span></div>
+              <div className="service-head"><span className="chip-icon"><Icon name="search"/></span><span className="service-num">02</span></div>
               <h3>Supplier Assessment &amp; Sourcing Coordination</h3>
               <p className="service-intro">For buyers who already have suppliers or quotations, or who are proceeding with a purchase and need follow-up in China.</p>
               <ul className="ticks">
@@ -183,7 +216,6 @@ export function ServiceOverview() {
                   <li>Tracker of agreed milestones and open points</li>
                 </ul>
               </div>
-              <p className="fineprint">Project fee or agreed retainer</p>
               <a className="btn btn-outline" href="/contact/?project=production">Discuss this service <Icon name="arrow-right"/></a>
             </div>
           </article>
@@ -221,18 +253,6 @@ export function Evaluation() {
               <li><Icon name="check"/>Packaging and delivery requirements</li>
             </ul>
           </div>
-          <div className="panel" data-reveal="true">
-            <p className="panel-title"><span className="chip-icon small"><Icon name="monitor"/></span>Industrial Machinery</p>
-            <ul className="rows">
-              <li><Icon name="check"/>Technical specifications</li>
-              <li><Icon name="check"/>Machine structure and components</li>
-              <li><Icon name="check"/>Spindle, motors and control systems</li>
-              <li><Icon name="check"/>Positioning accuracy and repeatability</li>
-              <li><Icon name="check"/>Performance and acceptance testing</li>
-              <li><Icon name="check"/>Electrical and safety documentation</li>
-              <li><Icon name="check"/>Warranty and spare parts availability</li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
@@ -246,18 +266,18 @@ export function Process() {
         <div className="intro">
           <p className="eyebrow">How it works</p>
           <h2 id="process-title">Your sourcing project, step by step.</h2>
-          <p className="lead">From the first drawing or machine specification to verification and purchasing, you know what is being done at every stage.</p>
+          <p className="lead">From the first drawing or specification to verification and purchasing, you know what is being done at every stage.</p>
         </div>
         <ol className="steps">
           <li className="card step" data-reveal="true">
             <span className="step-num">01</span>
             <h3>Understand the requirement</h3>
-            <p>Receive drawings, specifications, machine applications, quantities and delivery requirements.</p>
+            <p>Receive drawings, specifications, quantities and delivery requirements.</p>
           </li>
           <li className="card step" data-reveal="true">
             <span className="step-num">02</span>
             <h3>Define technical criteria</h3>
-            <p>Identify critical dimensions, materials, machine capacity, standards and acceptance criteria.</p>
+            <p>Identify critical dimensions, materials, standards and acceptance criteria.</p>
           </li>
           <li className="card step" data-reveal="true">
             <span className="step-num">03</span>
@@ -272,7 +292,7 @@ export function Process() {
           <li className="card step" data-reveal="true">
             <span className="step-num">05</span>
             <h3>Coordinate verification &amp; purchasing</h3>
-            <p>Coordinate samples, independent inspections and machine acceptance tests where required and agreed.</p>
+            <p>Coordinate samples and independent inspections where required and agreed.</p>
           </li>
         </ol>
       </div>
@@ -302,7 +322,7 @@ export function WorkingTogether() {
               <span className="chip-icon"><Icon name="lock-keyhole"/></span>
               <div>
                 <h3>Drawings shared only when needed</h3>
-                <p>No confidential files in the first enquiry. Technical documents go only to suppliers agreed with you.</p>
+                <p>No confidential files in the first enquiry. Drawings are shared only after you agree and an NDA is in place.</p>
               </div>
             </li>
             <li>
@@ -315,15 +335,18 @@ export function WorkingTogether() {
           </ul>
         </div>
         <div className="panel role" data-reveal="true">
-          <p className="panel-title"><span className="chip-icon small"><Icon name="shield-check"/></span>What I am — and what I am not</p>
+          <p className="panel-title"><span className="chip-icon small"><Icon name="shield-check"/></span>What I do</p>
           <ul className="rows">
             <li><Icon name="check"/>Sourcing partner based in China</li>
             <li><Icon name="check"/>Supplier research and technical comparison</li>
             <li><Icon name="check"/>Supplier communication in Chinese</li>
             <li><Icon name="check"/>Coordination of samples, milestones and independent inspections when agreed</li>
-            <li className="is-not"><Icon name="x"/>Not a manufacturer</li>
-            <li className="is-not"><Icon name="x"/>Not an inspection or certification body</li>
-            <li className="is-not"><Icon name="x"/>No guarantee of supplier quality or compliance</li>
+          </ul>
+          <h3 className="panel-title">What I do not do</h3>
+          <ul className="rows">
+            <li className="is-not"><Icon name="x"/>I am not an inspection or certification body</li>
+            <li className="is-not"><Icon name="x"/>I do not guarantee supplier quality</li>
+            <li className="is-not"><Icon name="x"/>I do not share drawings until you agree and an NDA is in place</li>
           </ul>
         </div>
       </div>
@@ -341,7 +364,7 @@ export function About({ standalone = false }) {
           <div>
             <p className="eyebrow">ABOUT HACHIM</p>
             <Heading id="about-title">{standalone ? "Engineering insight for better supplier decisions." : "Meet Hachim Souaiki"}</Heading>
-            <p className="lead">I am a mechanical engineering student and China-based industrial sourcing professional focused on connecting European businesses with Chinese manufacturers.</p>
+            <p className="lead">I am a mechanical engineering graduate and China-based industrial sourcing professional focused on connecting European businesses with Chinese manufacturers.</p>
           </div>
           <figure className="about-portrait">
             <img src="/images/hachim-about-portrait.webp" alt="Portrait of Hachim Souaiki" width={1438} height={1094} loading={standalone ? 'eager' : 'lazy'} decoding="async"/>
@@ -370,16 +393,16 @@ export function About({ standalone = false }) {
           <section className="panel about-background" aria-labelledby="about-background">
             <h2 id="about-background">Relevant background</h2>
             <ul>
-              <li>Master mechanical engineering student with internships in industrial departments</li>
+              <li>Mechanical engineering graduate with internships in industrial departments</li>
               <li>Based in China, working directly with European industrial buyers</li>
-              <li>Focus on custom mechanical components, CNC machining, sheet-metal fabrication and selected industrial machinery</li>
+              <li>Focus on custom mechanical components, CNC machining and sheet-metal fabrication</li>
               <li>Supplier communication in Chinese, with English, French, Arabic and German also available</li>
             </ul>
             <p>I handle your supplier research and communication directly. You make the final supplier and purchasing decisions.</p>
           </section>
           <section aria-labelledby="about-confidentiality">
             <h2 id="about-confidentiality">Confidentiality</h2>
-            <p>A short project description is enough to get started. Technical documents are shared only with suppliers you agree to involve.</p>
+            <p>A short project description is enough to get started. Drawings are shared only after you agree and an NDA is in place, and only with suppliers you agree to involve.</p>
           </section>
         </div>
       ) : (
@@ -399,11 +422,11 @@ export function About({ standalone = false }) {
             </div>
             <div>
               <dt><Icon name="settings"/>Background</dt>
-              <dd>Mechanical engineering (final-year student), internships in industrial departments</dd>
+              <dd>Mechanical engineering graduate, internships in industrial departments</dd>
             </div>
             <div>
               <dt><Icon name="file-text"/>Focus</dt>
-              <dd>Custom mechanical components, CNC machining, sheet-metal fabrication and selected industrial machinery</dd>
+              <dd>Custom mechanical components, CNC machining and sheet-metal fabrication</dd>
             </div>
             <div>
               <dt><Icon name="globe"/>Languages</dt>
@@ -489,24 +512,20 @@ export function Faq({ standalone = false }) {
             <p>Yes. I can review the information and quotations you already have, collect missing company and capability information, compare it against your requirements and list the questions that remain open before you place an order.</p>
           </details>
           <details name={standalone ? "buyer-faq" : undefined}>
-            <summary>Can you compare industrial machinery from different Chinese manufacturers?<span className="faq-sign" aria-hidden="true"></span></summary>
-            <p>Yes. I compare machine specifications, components, documentation, warranty and after-sales terms from different manufacturers, and highlight the differences and the information still to confirm. The purchasing decision remains yours.</p>
-          </details>
-          <details name={standalone ? "buyer-faq" : undefined}>
             <summary>Do you perform independent factory inspections?<span className="faq-sign" aria-hidden="true"></span></summary>
             <p>No. I am not an inspection or certification body. When a factory audit, product inspection or testing is required, I can coordinate it with an independent inspection provider as part of the agreed scope.</p>
           </details>
           <details name={standalone ? "buyer-faq" : undefined}>
-            <summary>Can you coordinate sample inspection and machine acceptance testing?<span className="faq-sign" aria-hidden="true"></span></summary>
-            <p>Yes, where this is agreed in the project scope. I can coordinate samples, independent inspections and machine acceptance tests with the supplier and the provider you choose, and record the results and open points. I do not personally certify parts or machinery.</p>
+            <summary>Can you coordinate sample inspection?<span className="faq-sign" aria-hidden="true"></span></summary>
+            <p>Yes, where this is agreed in the project scope. I can coordinate samples and independent inspections with the supplier and the provider you choose, and record the results and open points. I do not personally certify parts.</p>
           </details>
           <details name={standalone ? "buyer-faq" : undefined}>
             <summary>How do you protect confidential technical drawings?<span className="faq-sign" aria-hidden="true"></span></summary>
-            <p>You do not need to send confidential drawings in the first enquiry. Drawings are shared only when needed for a specific step and only with suppliers agreed with you. Confidentiality and file-sharing arrangements, such as an NDA, can be agreed before technical files are exchanged.</p>
+            <p>You do not need to send confidential drawings in the first enquiry. Drawings are shared only after you agree and an NDA is in place, and only with suppliers agreed with you.</p>
           </details>
           <details name={standalone ? "buyer-faq" : undefined}>
             <summary>Do you work with companies throughout Europe?<span className="faq-sign" aria-hidden="true"></span></summary>
-            <p>Yes. I am based in China and work with industrial buyers in Germany, Austria and other European countries. Projects are handled remotely in English, with supplier communication in Chinese.</p>
+            <p>Yes. I am based in China and work with industrial buyers in Germany, Austria and other European countries. Projects are handled remotely in English, with supplier communication in Chinese. French, Arabic and German are also available.</p>
           </details>
           <details name={standalone ? "buyer-faq" : undefined}>
             <summary>How are your China sourcing services priced?<span className="faq-sign" aria-hidden="true"></span></summary>
@@ -533,7 +552,7 @@ export function Enquiry() {
         <div className="contact-copy">
           <div className="intro">
             <p className="eyebrow">Discuss your project</p>
-            <h2 id="enquiry-title">Have a parts or machinery sourcing project?</h2>
+            <h2 id="enquiry-title">Have a parts sourcing project?</h2>
             <p className="lead">Share your requirements and receive a proposal outlining the scope, deliverables, timeline and fee.</p>
           </div>
           <ul className="contact-list">

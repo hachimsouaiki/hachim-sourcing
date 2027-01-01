@@ -1,4 +1,4 @@
-import { Evaluation, WorkingTogether } from '../sourcing-sections';
+import { Evaluation, SupplierLevels, WorkingTogether } from '../sourcing-sections';
 
 export const metadata = {
   title: 'Technical Evaluation | Hachim Souaiki',
@@ -6,5 +6,5 @@ export const metadata = {
 };
 
 export default function Page() {
-  return <main id="main"><h1 className="sr-only">Technical Evaluation</h1><Evaluation/><WorkingTogether/></main>;
+  return <main id="main"><h1 className="sr-only">Technical Evaluation</h1><Evaluation/><SupplierLevels/><WorkingTogether/></main>;
 }

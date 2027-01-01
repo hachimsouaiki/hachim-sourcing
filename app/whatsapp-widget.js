@@ -12,7 +12,7 @@ export default function WhatsAppWidget(){
  function close(){setOpen(false);trigger.current?.focus()}
  function toggle(){if(open){close()}else{setOpen(true)}}
  const available=availability?.available;
- const message=available?'Hello Hachim, I would like to discuss a parts or machinery sourcing project in China.':'Hello Hachim, I have a parts or machinery sourcing project. Please contact me when you are available so we can arrange a call.';
+ const message=available?'Hello Hachim, I would like to discuss a parts sourcing project in China.':'Hello Hachim, I have a parts sourcing project. Please contact me when you are available so we can arrange a call.';
  const chatLink=`${whatsapp}?text=${encodeURIComponent(message)}`;
  return <div className={`whatsapp-widget ${open?'is-open':''}`} onKeyDown={event=>{if(event.key==='Escape'&&open){event.preventDefault();close()}}}>
   {open&&<section className="whatsapp-panel" id="whatsapp-panel" role="dialog" aria-labelledby="whatsapp-title">

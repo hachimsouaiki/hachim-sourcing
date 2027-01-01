@@ -1,5 +1,5 @@
 import Icon from "./line-icon";
-import { Hero, SourcingBand, ProjectNeeds, ServiceOverview, Evaluation, Process, WorkingTogether, About, SamplePreview, Faq, Enquiry } from './sourcing-sections';
+import { Hero, SourcingBand, WhoFor, ProjectNeeds, WhatYouGet, Evaluation, SupplierLevels, Process, WorkingTogether, About, SamplePreview, Faq, Enquiry } from './sourcing-sections';
 import InsightCards from './insight-cards';
 
 export default function Home() {
@@ -7,11 +7,13 @@ export default function Home() {
     <main id="main">
       <Hero/>
       <SourcingBand/>
+      <WhoFor/>
       <ProjectNeeds/>
-      <ServiceOverview/>
+      <WhatYouGet/>
       <Evaluation/>
-      <Process/>
+      <SupplierLevels/>
       <WorkingTogether/>
+      <Process/>
       <About/>
       <SamplePreview/>
       <section className="section tint">
